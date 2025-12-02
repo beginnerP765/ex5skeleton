@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+
+/**
+ * モジュールのインポート
+ */
+const app = require('../src/app'); // src/app.jsからappをインポート
+const debug = require('debug')('express-ejs-app:server'); // デバッグ用（任意）
+const http = require('http');
+
+/**
+ * 環境変数からポートを取得し、設定します
+ */
+const port = normalizePort(process.env.PORT || '3000');
+app.set('port', port);
+
+/**
+ * HTTPサーバーを作成し、Expressアプリ（app）を渡します
+ */
+const server = http.createServer(app);
+
+/**
+ * サーバーをリッスン（待ち受け）状態にします
+ */
+server.listen(port);
+server.on('error', onError);
+server.on('listening', onListening);
+
+/**
+ * ポート番号を正規化するヘルパー関数
+ */
+function normalizePort(val) {
+  const port = parseInt(val, 10);
+
+  if (isNaN(port)) {
+    // 名前付きパイプ
+    return val;
+  }
+
+  if (port >= 0) {
+    // ポート番号
+    return port;
+  }
+
+  return false;
+}
+
+/**
+ * サーバーエラーを処理する関数
+ */
+function onError(error) {
+  if (error.syscall !== 'listen') {
+    throw error;
+  }
+
+  const bind = typeof port === 'string'
+    ? 'Pipe ' + port
+    : 'Port ' + port;
+
+  // 特定の listen エラーを処理
+  switch (error.code) {
+    case 'EACCES':
+      console.error(bind + ' requires elevated privileges');
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      console.error(bind + ' is already in use');
+      process.exit(1);
+      break;
+    default:
+      throw error;
+  }
+}
+
+/**
+ * サーバーが正常に起動した際のログ出力
+ */
+function onListening() {
+  const addr = server.address();
+  const bind = typeof addr === 'string'
+    ? 'pipe ' + addr
+    : 'port ' + addr.port;
+  debug('Listening on ' + bind);
+  console.log('Server listening on ' + bind); // ユーザーフレンドリーなログ
+}

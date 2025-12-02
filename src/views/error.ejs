@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Error</title>
+    <style>
+        body { font-family: sans-serif; padding: 50px; text-align: center; background-color: #f8f8f8; color: #333; }
+        .error-box { max-width: 600px; margin: 50px auto; padding: 30px; border: 2px solid #ff4444; border-radius: 10px; background-color: #fff; box-shadow: 0 5px 15px rgba(255, 0, 0, 0.1); }
+        h1 { color: #ff4444; font-size: 2.5em; }
+        pre { background: #eee; padding: 10px; border-radius: 5px; white-space: pre-wrap; text-align: left; }
+    </style>
+</head>
+<body>
+    <div class="error-box">
+        <h1><%= message %></h1>
+        <p>An unexpected error occurred.</p>
+        
+        <!-- 開発環境でのみエラー詳細を表示 -->
+        <% if (error.stack) { %>
+            <h2>Error Stack</h2>
+            <pre><%= error.stack %></pre>
+        <% } %>
+    </div>
+</body>
+</html>

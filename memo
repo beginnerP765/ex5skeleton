@@ -1,0 +1,16 @@
+起動コマンド
+npm start
+
+
+ディレクトリ構成
+ex5template
+  └public
+  │    └js
+  │    └script.js
+  │
+  └src
+  │  └views
+  │     └error
+  │        └404.ejs
+  │     └index.ejs
+  └app.js
